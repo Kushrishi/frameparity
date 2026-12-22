@@ -6,18 +6,18 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 | Question | Answer | Checked on |
 | --- | --- | --- |
-| [How much faster is image preparation on a real driving recording?](#preprocessing-speed) | Criterion met (criterion set afterwards) | Level 2, development data |
-| [How does the image preparation compare with OpenCV and torchvision on the same frames?](#library-comparison) | Criterion met | Level 2, development data |
-| [Does the paired benchmark call speed changes more reliably than hyperfine or pyperf with the same number of runs?](#speed-claim-comparison) | Criterion met | Level 1, simulated |
+| [How much faster is image preparation on a real driving recording?](#preprocessing-speed) | Reported, no pass mark | Level 2, development data |
+| [How does the image preparation compare with OpenCV and torchvision on the same frames?](#library-comparison) | Reported, no pass mark | Level 2, development data |
+| [Does the paired benchmark call speed changes more reliably than hyperfine or pyperf with the same number of runs?](#speed-claim-comparison) | Reported, no pass mark | Level 1, simulated |
 | [Does reading the paired runs with a signed-rank interval fix the paired benchmark's low detection without more false claims?](#speed-claim-retest) | Criterion not met | Level 1, simulated |
-| [How much faster is the whole run?](#whole-run-speed) | Criterion met (criterion set afterwards) | Level 2, development data |
+| [How much faster is the whole run?](#whole-run-speed) | Reported, no pass mark | Level 2, development data |
 | [On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?](#dermoscopy-identical) | Criterion met | Level 4, independent data |
-| [How much faster is image preparation on those dermoscopy images?](#dermoscopy-speed) | Criterion met | Level 4, independent data |
+| [How much faster is image preparation on those dermoscopy images?](#dermoscopy-speed) | Reported, no pass mark | Level 4, independent data |
 | [Could host noise explain the speed-up?](#untouched-stage) | Criterion met (criterion set afterwards) | Level 2, development data |
 | [Can anyone rerun it without the licensed driving data?](#open-workload) | Criterion met (criterion set afterwards) | Level 1, simulated |
 | [Does the speed-up hold on other kinds of processor?](#other-chips) | Criterion met | Level 1, simulated |
 | [Does the 8-bit model give the same answer as the float model where the float model was sure?](#int8-confident-agreement) | Criterion met | Level 3, held-out or reused data |
-| [How much faster is inference with the 8-bit model?](#int8-inference-speed) | Criterion met (criterion set afterwards) | Level 2, development data |
+| [How much faster is inference with the 8-bit model?](#int8-inference-speed) | Reported, no pass mark | Level 2, development data |
 
 **Next check:** Repeat the 40-pair benchmark on real KITTI frames on Apple silicon and on a second driving recording, run by someone other than the author.
 
@@ -25,7 +25,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How much faster is image preparation on a real driving recording?
 
-**Criterion met (criterion set afterwards).** 80.1% less time, faster in all 40 pairs of runs, with bit-identical model outputs in every run.
+**Reported, no pass mark.** 80.1% less time, faster in all 40 pairs of runs, with bit-identical model outputs in every run.
 
 | | |
 | --- | --- |
@@ -39,7 +39,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How does the image preparation compare with OpenCV and torchvision on the same frames?
 
-**Criterion met.** It is the only one of seven methods whose output matches its contract bit for bit, and faster than the only other one within the contract's tolerance: OpenCV's float path from Python takes 3.8% longer. By speed alone it is fifth of seven: OpenCV's C++ 8-bit resize takes about a third of the time but rounds differently, by up to 0.014.
+**Reported, no pass mark.** It is the only one of seven methods whose output matches its contract bit for bit, and faster than the only other one within the contract's tolerance: OpenCV's float path from Python takes 3.8% longer. By speed alone it is fifth of seven: OpenCV's C++ 8-bit resize takes about a third of the time but rounds differently, by up to 0.014.
 
 | | |
 | --- | --- |
@@ -53,7 +53,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does the paired benchmark call speed changes more reliably than hyperfine or pyperf with the same number of runs?
 
-**Criterion met.** Second of three. It made the fewest false claims between identical builds (1 of 40), but with 10 pairs it found a planted slowdown least often (1 of 25 at about 4%, 2 of 25 at about 9%). pyperf ranks first (2 false claims; 0 and 9 of 25 found). hyperfine with its Welch t-test script found the most (3 and 12 of 25) but made 4 false claims, more than the plan allowed.
+**Reported, no pass mark.** Second of three. It made the fewest false claims between identical builds (1 of 40), but with 10 pairs it found a planted slowdown least often (1 of 25 at about 4%, 2 of 25 at about 9%). pyperf ranks first (2 false claims; 0 and 9 of 25 found). hyperfine with its Welch t-test script found the most (3 and 12 of 25) but made 4 false claims, more than the plan allowed.
 
 | | |
 | --- | --- |
@@ -81,7 +81,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How much faster is the whole run?
 
-**Criterion met (criterion set afterwards).** 13.0% less time, because image preparation is only part of the run.
+**Reported, no pass mark.** 13.0% less time, because image preparation is only part of the run.
 
 | | |
 | --- | --- |
@@ -109,7 +109,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How much faster is image preparation on those dermoscopy images?
 
-**Criterion met.** About 58% less time, faster in all 40 pairs of runs. Less than on driving frames, as predicted, because these images are closer to square and less is cropped away.
+**Reported, no pass mark.** About 58% less time, faster in all 40 pairs of runs. Less than on driving frames, as predicted, because these images are closer to square and less is cropped away.
 
 | | |
 | --- | --- |
@@ -179,7 +179,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How much faster is inference with the 8-bit model?
 
-**Criterion met (criterion set afterwards).** About two thirds less inference time per frame, faster in all 20 paired runs.
+**Reported, no pass mark.** About two thirds less inference time per frame, faster in all 20 paired runs.
 
 | | |
 | --- | --- |
