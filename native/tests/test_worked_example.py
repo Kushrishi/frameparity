@@ -86,7 +86,9 @@ def main() -> int:
             timeout=300,
         )
         outputs = run.stdout.split(MARKER + "\n")[1:]
-        match = re.search(re.escape(tmp) + r"/tmp\.[A-Za-z0-9]+", run.stdout)
+        # macOS mktemp ignores TMPDIR and uses the per-user folder, so find the
+        # mktemp directory by its name rather than under tmp.
+        match = re.search(r"/[^\s\"']*/tmp\.[A-Za-z0-9]+(?=/)", run.stdout)
         out_dir = match.group(0) if match else tmp
         failures = 0
         if run.returncode != 0 or len(outputs) != len(pairs):
