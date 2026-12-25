@@ -64,7 +64,7 @@ The same check, fixed in advance and run on images the code never saw during dev
 
 The replay tool can also run an 8-bit version of the model, calibrated on real frames, and report how far to trust it. On eight driving recordings kept aside from calibration (1,662 frames), inference took **67% less time** (95% interval 66 to 69) and the file 3.6 times smaller. Where the float model was sure of its answer, the 8-bit model agreed on 181 of 182 frames. Over all frames it agreed on 80.7%, mostly swapping near-tied classes, and the report ranks the frames most likely to have changed so a person can check those first. Details: [native/INT8_FIDELITY.md](native/INT8_FIDELITY.md).
 
-![Route planner with an edited grid, the planned route and localization estimates](docs/assets/simulator-cockpit.png)
+![Route planner after a run in which an obstacle appeared on the route and the robot replanned around it](docs/assets/simulator-cockpit.png)
 
 ## Route planner (a separate demo)
 
