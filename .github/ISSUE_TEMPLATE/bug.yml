@@ -1,5 +1,5 @@
 name: Something broke
-description: Navigation & Replay gave an error or a result that looks wrong.
+description: FrameParity gave an error or a result that looks wrong.
 labels: ["bug"]
 body:
   - type: textarea

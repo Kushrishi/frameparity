@@ -7,7 +7,7 @@ bundled. Unpack it anywhere; no compiler, CMake or source checkout is needed.
 
 Each push to `main` that touches `native/` builds `asl-replay-linux-x64.tar.gz` and
 `asl-replay-osx-arm64.tar.gz` in the
-[Native package workflow](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-package.yml).
+[Native package workflow](https://github.com/Kushrishi/frameparity/actions/workflows/native-package.yml).
 Open the latest successful run and download the package for your system from
 Artifacts (GitHub asks you to sign in). Each package has a `.sha256` file;
 the source commit is in `share/asl-replay/SOURCE_COMMIT`.

@@ -1,14 +1,14 @@
-# Navigation & Replay
+# FrameParity
 
-[![CI](https://github.com/Kushrishi/navigation-replay/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/navigation-replay/actions/workflows/ci.yml)
-[![Native CI](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-ci.yml/badge.svg)](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-ci.yml)
+[![CI](https://github.com/Kushrishi/frameparity/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/frameparity/actions/workflows/ci.yml)
+[![Native CI](https://github.com/Kushrishi/frameparity/actions/workflows/native-ci.yml/badge.svg)](https://github.com/Kushrishi/frameparity/actions/workflows/native-ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Can image preparation for a vision model run faster without changing a single output?**
 
-A C++ and Python replay tool that runs one camera recording through two versions of image preparation and reports any change in outputs or speed, plus a browser route planner.
+A C++ and Python replay tool that runs one camera recording through two versions of image preparation and reports any change in outputs or speed. Formerly Navigation & Replay.
 
-[Live demo](https://kushrishi.github.io/navigation-replay/) · [How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/projects/navigation-replay) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
+[How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/projects/frameparity) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
 
 ![Two horizontal bars split into three stages: decode, prepare and model. The prepare stage shrinks from 8.2 to 1.6 milliseconds per frame. The other stages stay about the same.](docs/assets/overview.png)
 
@@ -37,18 +37,6 @@ The replay tool can also run an 8-bit version of the model, calibrated on real f
 
 ## Try it
 
-### Route planner
-
-Open the [live demo](https://kushrishi.github.io/navigation-replay/), or run it locally with Node.js:
-
-```bash
-npm ci
-npm test
-npm run dev
-```
-
-Then open `http://localhost:5173/navigation-replay/`. Edit the grid and watch BFS, A* and Dijkstra replan; compare a Kalman filter with a range-based estimator; export telemetry as JSON or CSV for [analysis in Python](analysis/README.md).
-
 ### Native replay tool, from source
 
 Needs a C++17 compiler, CMake 3.25 or newer, Python 3 and libpng headers. From a clone, one command builds the tool, runs the tests and checks the [worked example](native/WORKED_EXAMPLE.md):
@@ -72,11 +60,25 @@ ctest --test-dir native/build --output-on-failure
 
 ### Native replay tool, prebuilt
 
-Download `asl-replay-linux-x64` or `asl-replay-osx-arm64` from the latest [Native package run](https://github.com/Kushrishi/navigation-replay/actions/workflows/native-package.yml) that ran weekly or by hand (pushes build Linux only; Artifacts, GitHub sign-in needed), unpack it and run `python3 ./bin/asl-example first-run`. ONNX Runtime is bundled; Linux needs libpng and macOS needs `brew install libpng` ([details](native/BINARY_PACKAGE.md)).
+Download `asl-replay-linux-x64` or `asl-replay-osx-arm64` from the latest [Native package run](https://github.com/Kushrishi/frameparity/actions/workflows/native-package.yml) that ran weekly or by hand (pushes build Linux only; Artifacts, GitHub sign-in needed), unpack it and run `python3 ./bin/asl-example first-run`. ONNX Runtime is bundled; Linux needs libpng and macOS needs `brew install libpng` ([details](native/BINARY_PACKAGE.md)).
 
 Next: [build with ONNX Runtime and run the synthetic example](native/USABILITY.md), then [compare your own recording and open it in Rerun](native/INSTALLED_RECORDING_WORKFLOW.md).
 
 ![Route planner with an edited grid, the planned route and localization estimates](docs/assets/simulator-cockpit.png)
+
+### Route planner (a separate demo)
+
+The repository also holds a browser route planner. It is a separate demo, not part of the result above.
+
+Open the [route planner demo](https://kushrishi.github.io/frameparity/), or run it locally with Node.js:
+
+```bash
+npm ci
+npm test
+npm run dev
+```
+
+Then open `http://localhost:5173/frameparity/`. Edit the grid and watch BFS, A* and Dijkstra replan; compare a Kalman filter with a range-based estimator; export telemetry as JSON or CSV for [analysis in Python](analysis/README.md).
 
 ## How the replay tool works
 
@@ -113,4 +115,4 @@ I set the question for each project, fix the test plan and the held-out data in 
 
 Cite with [CITATION.cff](CITATION.cff). Source code is under the [MIT License](LICENSE). ONNX Runtime, MobileNetV2, KITTI, libpng and Rerun are third-party components with their own terms; private recordings are not distributed here.
 
-Questions, a bug, or used it in your own work? [Open an issue](https://github.com/Kushrishi/navigation-replay/issues/new/choose).
+Questions, a bug, or used it in your own work? [Open an issue](https://github.com/Kushrishi/frameparity/issues/new/choose).

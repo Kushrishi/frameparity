@@ -211,16 +211,16 @@ function App() {
         <ProjectBand />
 
         <header className="hero">
-          <p className="eyebrow">Navigation &amp; Replay</p>
+          <p className="eyebrow">FrameParity · route planner demo</p>
           <h1>Route planner</h1>
           <p className="subtitle">
             Compare path planners, add noisy measurements and inspect
             localization estimates in an interactive grid environment.
           </p>
           <p className="hero-links">
-            By <a href="https://kushrishi.com/projects/navigation-replay">Kush Rishi</a>
+            By <a href="https://kushrishi.com/projects/frameparity">Kush Rishi</a>
             {" · "}
-            <a href="https://github.com/Kushrishi/navigation-replay">Code</a>
+            <a href="https://github.com/Kushrishi/frameparity">Code</a>
           </p>
         </header>
 
