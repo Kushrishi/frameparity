@@ -1,4 +1,4 @@
-# How far to trust Navigation & Replay
+# How far to trust FrameParity
 
 **Can image preparation for a vision model run faster without changing a single output?**
 

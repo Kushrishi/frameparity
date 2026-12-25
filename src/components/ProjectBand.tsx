@@ -1,4 +1,4 @@
-const repoUrl = "https://github.com/Kushrishi/navigation-replay";
+const repoUrl = "https://github.com/Kushrishi/frameparity";
 
 // States what this page is and links it to the repository's headline result.
 // The result sentence is copied from the README's "Result" section.
