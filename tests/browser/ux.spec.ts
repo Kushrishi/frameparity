@@ -18,7 +18,7 @@ test("links the demo to the replay result", async ({ page }) => {
   await expect(band).toContainText("80.1% less time (95% interval 78.8 to 80.8)");
   await expect(band.getByRole("link", { name: "Read the result" })).toHaveAttribute(
     "href",
-    "https://github.com/Kushrishi/frameparity#result"
+    "https://github.com/Kushrishi/frameparity#results"
   );
 });
 

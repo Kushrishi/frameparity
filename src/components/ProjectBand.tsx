@@ -1,7 +1,7 @@
 const repoUrl = "https://github.com/Kushrishi/frameparity";
 
 // States what this page is and links it to the repository's headline result.
-// The result sentence is copied from the README's "Result" section.
+// The result sentence is copied from the README's "Results" section.
 export default function ProjectBand() {
   return (
     <aside className="project-band" aria-label="About this page">
@@ -18,7 +18,7 @@ export default function ProjectBand() {
         every run.
       </p>
       <p className="project-band-links">
-        <a href={`${repoUrl}#result`}>Read the result</a>
+        <a href={`${repoUrl}#results`}>Read the result</a>
         <a href={`${repoUrl}/blob/main/native/PAIRED_BENCHMARK.md`}>Benchmark method</a>
         <a href={`${repoUrl}/blob/main/trust/README.md`}>How far to trust this</a>
       </p>

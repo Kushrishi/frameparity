@@ -1,6 +1,6 @@
 # An 8-bit model, and how far to trust it
 
-Navigation & Replay can now run an 8-bit (INT8) version of the camera model and
+FrameParity can now run an 8-bit (INT8) version of the camera model and
 measure how much that changes the answers on real recordings. The question is the
 one every team asks before shipping a quantized model: it is faster, but which
 outputs moved, and can we tell in advance which frames to check?
