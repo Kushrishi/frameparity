@@ -10,9 +10,9 @@ A C++ and Python replay tool that runs one camera recording through two versions
 
 [How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/projects/frameparity) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
 
-![Two horizontal bars split into three stages: decode, prepare and model. The prepare stage shrinks from 8.2 to 1.6 milliseconds per frame. The other stages stay about the same.](docs/assets/overview.png)
+![A road seen through a windscreen, dimmed except for a centre area outlined in orange: the part the image preparation code works on.](docs/assets/overview.png)
 
-*Median time per frame per stage, original against new code, 40 randomized run pairs on 108 KITTI frames.*
+*Example road frame (comma2k19, MIT). Orange: the area the new code prepares, with the same result as the old code.*
 
 ## Try it
 
