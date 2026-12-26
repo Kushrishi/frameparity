@@ -1,6 +1,6 @@
 # Contributing
 
-ASL contains a browser simulator and a separate native recorded-data workflow.
+FrameParity contains a browser simulator and a separate native recorded-data workflow.
 Choose the relevant path and describe the behavior your change improves.
 
 ## Browser

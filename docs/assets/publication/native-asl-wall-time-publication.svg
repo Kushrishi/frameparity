@@ -240,7 +240,7 @@ L 733.32 396.576
    </g>
   </g>
   <g id="text_16">
-   <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start" x="68.04" y="28.512" transform="rotate(-0 68.04 28.512)">Native ASL: matched recorded-input comparison</text>
+   <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start" x="68.04" y="28.512" transform="rotate(-0 68.04 28.512)">FrameParity: matched recorded-input comparison</text>
   </g>
   <g id="text_17">
    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #137d79" x="68.04" y="52.3584" transform="rotate(-0 68.04 52.3584)">8.9749% median whole-process reduction</text>
