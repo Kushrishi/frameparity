@@ -4,6 +4,8 @@ This presentation derivative spaces the title, takeaway and legend more clearly.
 It changes no measurements, pair ordering or accepted conclusions. The original
 [PNG](../native_asl_matched_wall_time.png),
 [generator](../make_performance_figure.py) and [source JSON](../performance_data.json) remain unchanged.
+On 26 December 2026 the title was changed to the project's current name, FrameParity;
+the original keeps its former name, ASL.
 
 | Pair | Baseline wall time (s) | Candidate wall time (s) | Reduction |
 | --- | --- | --- | --- |
