@@ -18,10 +18,12 @@ A C++ and Python replay tool that runs one camera recording through two versions
 
 ### Native replay tool, from source
 
-Needs a C++17 compiler, CMake 3.25 or newer, Python 3 and libpng headers. From a clone, one command builds the tool, runs the tests and checks the [worked example](native/WORKED_EXAMPLE.md):
+Needs a C++17 compiler, CMake 3.25 or newer, Python 3 and libpng headers. The last command builds the tool, runs the tests and checks the [worked example](native/WORKED_EXAMPLE.md):
 
 ```bash
-cd native && cmake --workflow --preset first-run
+git clone https://github.com/Kushrishi/frameparity
+cd frameparity/native
+cmake --workflow --preset first-run
 ```
 
 It ends with `100% tests passed`. CTest reports `mcap_import` as skipped unless `mcap==1.7.0` and `Pillow==12.3.0` are installed. `native/build/first-run/asl-replay --help` lists the commands and `--version` prints the version and commit.
