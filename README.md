@@ -45,28 +45,30 @@ Download `asl-replay-linux-x64` or `asl-replay-osx-arm64` from the latest [Nativ
 
 Next: [build with ONNX Runtime and run the synthetic example](native/USABILITY.md), then [compare your own recording and open it in Rerun](native/INSTALLED_RECORDING_WORKFLOW.md).
 
-## Result
+## Results
 
 The new C++ image preparation skips pixels the model never sees. The stage took **80.1% less time** (95% interval 78.8 to 80.8), about five times as fast, and the whole run **13.0% less time** (10.2 to 15.1), with **bit-identical model outputs** in every run.
 
-- Measured on a real 108-frame KITTI driving recording, 40 randomized pairs of runs, one cloud host (4 vCPU Xeon), MobileNetV2 on ONNX Runtime CPU with one thread.
-- Decode and inference, which the change does not touch, showed no measurable change (their intervals include zero). That is a built-in check that the method is not picking up host noise.
-- An open synthetic workload at the same image size lets anyone rerun it: 79.4% (79.3 to 79.7) for image preparation.
-- Limits: one model, one recording. The open workload was also rerun on Apple silicon (M3 Max): 81.7% (81.6 to 81.8) less image preparation time, outputs identical, and on hosted Apple, Arm and x86-64 runners: 78.5% to 82.5% less time in all 40 pairs on each. Real KITTI frames are measured on one host only. Output equality is checked; accuracy and safety are not measured.
-- Against common libraries, on the same frames and one thread ([plan fixed first](native/PREP_HEAD_TO_HEAD_PROTOCOL.md), [result](native/PREP_HEAD_TO_HEAD.md)): this is the only one of seven methods whose output matches its written contract bit for bit, and the faster of the two within its 1e-6 tolerance. OpenCV's C++ 8-bit resize is about three times faster, but it rounds differently, by up to 0.014.
-- Against hyperfine and pyperf, with 10 runs of each build ([plan fixed first](native/SPEED_CLAIM_COMPARISON_PROTOCOL.md), [result](native/SPEED_CLAIM_COMPARISON.md)): the paired method made the fewest false speed claims between identical builds (1 of 40) but found small planted slowdowns least often, so it ranks second of three behind pyperf. Its earlier results used 40 pairs for much larger changes. A retest on another host read the same pairs with a signed-rank interval ([plan](native/SPEED_CLAIM_RETEST_PROTOCOL.md), [result](native/SPEED_CLAIM_RETEST.md)): it found the most slowdowns (41 of 50) but made 5 false claims in 40, above the plan's limit of 2, so the fix failed and the tool keeps its rule. pyperf and hyperfine made 8 and 9 false claims on that host.
+| Question | Data | Result |
+| --- | --- | --- |
+| Is it faster with the same outputs? | 108 KITTI driving frames, 40 randomized run pairs, one cloud host | 80.1% less preparation time, outputs identical |
+| On other hardware? | Open synthetic workload on Apple, Arm and x86-64 machines | 78.5% to 82.5% less, outputs identical |
+| On medical images? | 300 HAM10000 dermoscopy images | 58.2% less (57.8 to 58.3), outputs identical in all 80 runs |
+| Against common libraries? | Seven methods, same frames | The only one that matches its written contract bit for bit. OpenCV's 8-bit resize is about three times faster but rounds differently |
+| Does the timing method avoid false speed claims? | Against hyperfine and pyperf | Second of three behind pyperf; a retest of a proposed fix failed, so the rule is unchanged |
 
-Method, statistics and data: [native/PAIRED_BENCHMARK.md](native/PAIRED_BENCHMARK.md). The first, three-pair measurement is in the [case study](native/CONTROLLED_REPLAY_CASE_STUDY.md).
+Limits: the main result is one model and one real recording, timed on one host. Output equality is checked; accuracy and safety are not measured.
 
-### A skin-lesion classifier on real dermoscopy images
+Every result, including the 8-bit model check: [docs/results.md](docs/results.md). Method, statistics and data: [native/PAIRED_BENCHMARK.md](native/PAIRED_BENCHMARK.md).
 
-The same check, fixed in advance and run on images the code never saw during development: 300 HAM10000 dermoscopy images and a 7-diagnosis skin-lesion classifier from [Prediction Diff's study](https://github.com/Kushrishi/prediction-diff/blob/main/docs/medical-device-update.md). Prepared images were identical for all 300, and the classifier's outputs were **bit-identical in all 80 runs**. Image preparation took **58.2% less time** (95% interval 57.8 to 58.3), less than on driving frames because these images are closer to square and less is cropped away. The whole run took 7.8% less time, though the model-stage control also moved by about 1%. Details: [native/DERMOSCOPY_REPLAY.md](native/DERMOSCOPY_REPLAY.md).
+## How it works
 
-### An 8-bit model, checked frame by frame
+1. A manifest lists every frame with its timestamp and SHA-256 hash; the runner refuses anything that does not match.
+2. Each preprocessing version decodes, resizes and normalizes the frames and runs the same ONNX model.
+3. Python tools match the two runs frame by frame: order, predictions and per-stage timing.
+4. An optional adapter writes a [Rerun](https://rerun.io) file so you can step through any changed frames.
 
-The replay tool can also run an 8-bit version of the model, calibrated on real frames, and report how far to trust it. On eight driving recordings kept aside from calibration (1,662 frames), inference took **67% less time** (95% interval 66 to 69) and the file 3.6 times smaller. Where the float model was sure of its answer, the 8-bit model agreed on 181 of 182 frames. Over all frames it agreed on 80.7%, mostly swapping near-tied classes, and the report ranks the frames most likely to have changed so a person can check those first. Details: [native/INT8_FIDELITY.md](native/INT8_FIDELITY.md).
-
-![Route planner after a run in which an obstacle appeared on the route and the robot replanned around it](docs/assets/simulator-cockpit.png)
+Recordings can come from KITTI or from an [MCAP log](native/MCAP_IMPORT.md) (ROS 2 or Foxglove image topics, no ROS install needed). This is not a simulator: it replays recorded frames through a model. Rerun is the viewer; this tool supplies the checked inputs, tested preprocessing and the comparison.
 
 ## Route planner (a separate demo)
 
@@ -82,14 +84,7 @@ npm run dev
 
 Then open `http://localhost:5173/frameparity/`. Edit the grid and watch BFS, A* and Dijkstra replan; compare a Kalman filter with a range-based estimator; export telemetry as JSON or CSV for [analysis in Python](analysis/README.md).
 
-## How the replay tool works
-
-1. A manifest lists every frame with its timestamp and SHA-256 hash; the runner refuses anything that does not match.
-2. Each preprocessing version decodes, resizes and normalizes the frames and runs the same ONNX model.
-3. Python tools match the two runs frame by frame: order, predictions and per-stage timing.
-4. An optional adapter writes a [Rerun](https://rerun.io) file so you can step through any changed frames.
-
-Recordings can come from KITTI or from an [MCAP log](native/MCAP_IMPORT.md) (ROS 2 or Foxglove image topics, no ROS install needed). This is not a simulator: it replays recorded frames through a model. Rerun is the viewer; this tool supplies the checked inputs, tested preprocessing and the comparison.
+![Route planner after a run in which an obstacle appeared on the route and the robot replanned around it](docs/assets/simulator-cockpit.png)
 
 ## Repository layout
 
@@ -100,7 +95,7 @@ Recordings can come from KITTI or from an [MCAP log](native/MCAP_IMPORT.md) (ROS
 | `analysis/` | Python telemetry analysis and a numerical audit |
 | `native/` | Replay tool: C++ in `src/` and `include/`, Python in `tools/`, tests in `tests/`, guides as `.md` |
 | `native/records/` | Dated validation and release-readiness records |
-| `docs/` | Architecture, status, figures and benchmark data |
+| `docs/` | Results, architecture, status, figures and benchmark data |
 
 ## Known issues
 
