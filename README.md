@@ -4,13 +4,13 @@
 [![Native CI](https://github.com/Kushrishi/frameparity/actions/workflows/native-ci.yml/badge.svg)](https://github.com/Kushrishi/frameparity/actions/workflows/native-ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Can image preparation for a vision model run faster without changing a single output?**
+**Can camera code run faster without changing the answer?**
 
 A C++ and Python replay tool that runs one camera recording through two versions of image preparation and reports any change in outputs or speed. Formerly Navigation & Replay.
 
 [How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/projects/frameparity) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
 
-![A road seen through a windscreen, dimmed except for a centre area outlined in orange: the part the image preparation code works on.](docs/assets/overview.png)
+![A dashcam frame with the square prepared for a driving model, and time per frame by step: preparing fell from 8.2 to 1.6 ms, with the same model output.](docs/assets/overview.png)
 
 *Example road frame (comma2k19, MIT). Orange: the area the new code prepares, with the same result as the old code.*
 
