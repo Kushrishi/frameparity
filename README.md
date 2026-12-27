@@ -30,11 +30,11 @@ cd frameparity/native
 cmake --workflow --preset first-run
 ```
 
-It ends with `100% tests passed`. CTest reports `mcap_import` as skipped unless `mcap==1.7.0` and `Pillow==12.3.0` are installed. `native/build/first-run/asl-replay --help` lists the commands and `--version` prints the version and commit.
+It ends with `100% tests passed`. CTest reports `mcap_import` as skipped unless `mcap==1.7.0` and `Pillow==12.3.0` are installed. From the same folder, `./build/first-run/asl-replay --help` lists the commands and `--version` prints the version and commit.
 
 The [worked example](native/WORKED_EXAMPLE.md) shows each step and its output: the tool accepts the bundled recording and refuses two tampered copies. With ONNX Runtime (three more commands, on the same page) it replays the recording twice, finds the runs identical and catches an edited result.
 
-With CMake 3.20 to 3.24, run the steps by hand:
+With CMake 3.20 to 3.24, run the steps by hand from the main `frameparity` folder:
 
 ```bash
 cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Debug
