@@ -29,3 +29,5 @@ Fix demonstrated defects and compatibility problems. Expand the tool or the meas
 ## Records and data
 
 Original measurements and failed attempts are kept. The detailed [October 11 status](https://github.com/Kushrishi/frameparity/blob/61539437fc3723758e24782a851a7bd8748d8907/ROADMAP.md) is in repository history. Raw KITTI data, private recordings and model downloads stay outside this repository; the MIT licence does not replace dataset or model terms.
+
+Until December 2026 this project was called Navigation & Replay. Dated results and frozen records keep that name.

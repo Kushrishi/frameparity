@@ -6,7 +6,7 @@
 
 **Can camera code run faster without changing the answer?**
 
-A C++ and Python replay tool that runs one camera recording through two versions of image preparation and reports any change in outputs or speed. Formerly Navigation & Replay.
+A C++ and Python replay tool that runs one camera recording through two versions of image preparation and reports any change in outputs or speed.
 
 [How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/projects/frameparity) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
 
