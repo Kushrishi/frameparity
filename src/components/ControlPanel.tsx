@@ -9,56 +9,7 @@ type ControlPanelProps = {
   onPlannerChange: (planner: PlannerName) => void;
   onPlanPath: () => void;
   onVisualizeSearch: () => void;
-  onAnimate: () => void;
-  onReset: () => void;
 };
-
-type ActionButtonsProps = Pick<
-  ControlPanelProps,
-  "isAnimating" | "onPlanPath" | "onVisualizeSearch" | "onAnimate" | "onReset"
->;
-
-// Run is the one primary action; Plan and Visualize are secondary and Reset
-// is a ghost button. Shared by the sidebar and the phone action bar.
-export function ActionButtons({
-  isAnimating,
-  onPlanPath,
-  onVisualizeSearch,
-  onAnimate,
-  onReset,
-}: ActionButtonsProps) {
-  return (
-    <>
-      <button
-        type="button"
-        className="primary-button action-run"
-        disabled={isAnimating}
-        onClick={onAnimate}
-      >
-        Run Simulation
-      </button>
-      <button
-        type="button"
-        className="secondary-button action-plan"
-        disabled={isAnimating}
-        onClick={onPlanPath}
-      >
-        Plan Path
-      </button>
-      <button
-        type="button"
-        className="secondary-button action-visualize"
-        disabled={isAnimating}
-        onClick={onVisualizeSearch}
-      >
-        Visualize Search
-      </button>
-      <button type="button" className="ghost-button action-reset" onClick={onReset}>
-        Reset
-      </button>
-    </>
-  );
-}
 
 const plannerOptions: PlannerName[] = ["BFS", "A*", "Dijkstra"];
 
@@ -71,8 +22,6 @@ export default function ControlPanel({
   onPlannerChange,
   onPlanPath,
   onVisualizeSearch,
-  onAnimate,
-  onReset,
 }: ControlPanelProps) {
   return (
     <section className="panel">
@@ -111,13 +60,17 @@ export default function ControlPanel({
       </select>
 
       <div className="control-actions">
-        <ActionButtons
-          isAnimating={isAnimating}
-          onPlanPath={onPlanPath}
-          onVisualizeSearch={onVisualizeSearch}
-          onAnimate={onAnimate}
-          onReset={onReset}
-        />
+        <button type="button" className="secondary-button" disabled={isAnimating} onClick={onPlanPath}>
+          Plan Path
+        </button>
+        <button
+          type="button"
+          className="secondary-button"
+          disabled={isAnimating}
+          onClick={onVisualizeSearch}
+        >
+          Visualize Search
+        </button>
       </div>
 
       <p className="control-note">

@@ -4,12 +4,13 @@ for (const action of ["Visualize Search", "Run Simulation"]) {
   test(`Reset stops ${action} and allows a fresh run`, async ({ page }) => {
     const time = new Date("2026-12-03T12:00:00Z");
     await page.clock.install({ time });
-    await page.goto("./");
+    await page.goto("./planner/");
     await page.clock.pauseAt(new Date(time.getTime() + 60_000));
 
     const status = page.locator(".telemetry-pill").filter({ hasText: "Status" }).locator("strong");
     const reset = page.getByRole("button", { name: "Reset", exact: true });
     const run = page.getByRole("button", { name: action, exact: true });
+    if (action === "Visualize Search") await page.getByText("Change the map or planner").click();
     await run.click();
     await page.clock.runFor(400);
     await expect(status).toHaveText(action === "Visualize Search" ? "searching" : "running");
@@ -40,7 +41,9 @@ for (const action of ["Visualize Search", "Run Simulation"]) {
 
 test("scenario and planner selects expose keyboard focus", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("./");
+  await page.goto("./planner/");
+  await page.getByText("Change the map or planner").click();
+  await page.getByText("Draw your own map", { exact: true }).click();
   await page.keyboard.press("Tab");
   for (const name of ["Scenario", "Path planner"]) {
     const select = page.getByRole("combobox", { name, exact: true });

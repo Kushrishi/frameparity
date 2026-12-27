@@ -5,6 +5,7 @@ type TelemetryStripProps = {
   replanCount: number;
   dynamicObstacleMode: boolean;
   dynamicObstaclePosition: Position | null;
+  showAll: boolean;
 };
 
 // The single telemetry readout for the current plan and run.
@@ -13,11 +14,12 @@ export default function TelemetryStrip({
   replanCount,
   dynamicObstacleMode,
   dynamicObstaclePosition,
+  showAll,
 }: TelemetryStripProps) {
   return (
     <section className="telemetry" aria-labelledby="telemetry-heading">
       <h2 id="telemetry-heading" className="visually-hidden">Telemetry</h2>
-      <div className="telemetry-strip">
+      <div className={showAll ? "telemetry-strip" : "telemetry-strip short"}>
         <div className="telemetry-pill" role="status">
           <span>Status</span>
           <strong className={`status-value status-${metrics.status}`}>{metrics.status}</strong>

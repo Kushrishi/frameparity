@@ -1,11 +1,13 @@
 # Architecture
 
-The browser simulator and native replay share an interest in inspecting sensing
+The browser route planner and native replay share an interest in inspecting sensing
 behavior, but they have separate inputs, implementations and validation records.
-Neither calls the other.
+Neither calls the other. The browser comparison page is separate from both: it
+compiles the native preparation source and runs nothing else.
 
 | Area | Implementation | Data and result |
 | --- | --- | --- |
+| Browser comparison | `web/`, `native/web/` | The native preparation code compiled to WebAssembly; old and new outputs compared bit by bit |
 | Browser orchestration | `src/App.tsx`, `src/hooks/useSimulation.ts`, `src/components/` | Scenario editing, URL hash, playback, panels and export |
 | Planning | `src/planning/`, `src/simulation/terrain.ts` | BFS step-count baseline; A*/Dijkstra terrain-weighted routes |
 | Localization | `src/localization/`, `src/sensors/` | Synthetic observations, range least squares and a position/velocity Kalman filter |

@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import ControlPanel from "./components/ControlPanel";
+import Fold from "./components/Fold";
 import Legend from "./components/Legend";
 import LocalizationPanel from "./components/LocalizationPanel";
-import MobileActionBar from "./components/MobileActionBar";
 import PlannerComparisonPanel from "./components/PlannerComparisonPanel";
 import PlaybackControls from "./components/PlaybackControls";
-import ProjectBand from "./components/ProjectBand";
+import RunButtons from "./components/RunButtons";
 import ScenarioEditorPanel from "./components/ScenarioEditorPanel";
 import SensorPanel from "./components/SensorPanel";
 import SimulatorGrid from "./components/SimulatorGrid";
@@ -32,6 +32,8 @@ function isBuiltInName(name: string): boolean {
 function App() {
   const [initialHash] = useState(readInitialHash);
 
+  const [isEditing, setIsEditing] = useState(false);
+  const [showNumbers, setShowNumbers] = useState(false);
   const [selectedScenario, setSelectedScenario] = useState<Scenario>(
     initialHash.scenario ?? defaultScenario
   );
@@ -197,56 +199,39 @@ function App() {
     reader.readAsText(file);
   }
 
-  const actionProps = {
+  const runProps = {
     isAnimating,
-    onPlanPath: sim.planPath,
-    onVisualizeSearch: sim.visualizeSearch,
     onAnimate: sim.runSimulation,
     onReset: () => sim.reset(selectedPlanner, selectedScenario),
   };
 
   return (
     <>
+      <div className="top">
+        <a href="https://kushrishi.com/"><b>Kush Rishi</b></a>
+        <a href="https://kushrishi.com/projects/frameparity">FrameParity</a>
+      </div>
       <main className="app-shell">
-        <ProjectBand />
+        <h1>Route planner</h1>
+        <p className="lede">Press Run and watch a robot find its way.</p>
+        <p className="teach">A teaching demo, separate from FrameParity&apos;s results.</p>
+        <RunButtons {...runProps} className="main-run" />
 
-        <header className="hero">
-          <p className="eyebrow">FrameParity · route planner demo</p>
-          <h1>Route planner</h1>
-          <p className="subtitle">
-            Compare path planners, add noisy measurements and inspect
-            localization estimates in an interactive grid environment.
-          </p>
-          <p className="hero-links">
-            By <a href="https://kushrishi.com/projects/frameparity">Kush Rishi</a>
-            {" · "}
-            <a href="https://github.com/Kushrishi/frameparity">Code</a>
-          </p>
-        </header>
-
-        <div className="dashboard">
-          <section className="simulator-card" aria-labelledby="scenario-heading">
-            <div className="card-header">
-              <h2 id="scenario-heading">{selectedScenario.name}</h2>
-              <p>
-                Compare BFS, A*, and Dijkstra path planning across configurable weighted
-                navigation environments.
-              </p>
-            </div>
-
-            <SimulatorGrid
+        <section className="simulator-card" aria-labelledby="scenario-heading">
+          <h2 id="scenario-heading">{selectedScenario.name}</h2>
+          <SimulatorGrid
               scenario={displayedScenario}
               robotPosition={robotPosition}
               path={visiblePath}
               visited={visibleVisited}
               sensorReadings={sensorReadings}
               localizationSample={currentLocalizationSample}
-              onCellClick={handleCellEdit}
+              onCellClick={isEditing ? handleCellEdit : undefined}
+            showInstructions={isEditing}
               editingDisabled={isAnimating}
               dynamicObstaclePosition={sim.dynamicObstaclePosition}
             />
-
-            <PlaybackControls
+          <PlaybackControls
               isRunning={isAnimating && !sim.isPaused && metrics.status === "running"}
               isPaused={sim.isPaused}
               canStepBack={sim.canStepBack}
@@ -262,27 +247,28 @@ function App() {
               onScrub={sim.showStep}
               onSpeedChange={sim.changeSpeed}
             />
-
-            <TelemetryStrip
+          <TelemetryStrip
               metrics={metrics}
               replanCount={sim.replanCount}
               dynamicObstacleMode={dynamicObstacleMode}
               dynamicObstaclePosition={sim.dynamicObstaclePosition}
+              showAll={showNumbers}
             />
+          <Legend />
+        </section>
 
-            <Legend />
-          </section>
-
-          <div className="sidebar">
+        <div className="more">
+          <Fold title="Change the map or planner">
             <ControlPanel
               scenarios={scenarioOptions}
               selectedScenarioName={selectedScenario.name}
               selectedPlanner={selectedPlanner}
               onScenarioChange={handleScenarioChange}
               onPlannerChange={handlePlannerChange}
-              {...actionProps}
+              isAnimating={isAnimating}
+              onPlanPath={sim.planPath}
+              onVisualizeSearch={sim.visualizeSearch}
             />
-
             <section className="panel" aria-labelledby="dynamic-heading">
               <h2 id="dynamic-heading">Dynamic Obstacles</h2>
               <p className="panel-description">
@@ -306,7 +292,8 @@ function App() {
                 goal when a valid alternate path exists.
               </p>
             </section>
-
+          </Fold>
+          <Fold title="Draw your own map" onToggle={setIsEditing}>
             <ScenarioEditorPanel
               selectedTool={selectedEditorTool}
               isAnimating={isAnimating}
@@ -315,18 +302,19 @@ function App() {
               onExport={handleExportScenario}
               onImportFile={handleImportFile}
             />
-          </div>
-        </div>
-
-        <div className="dashboard-grid">
-          <SensorPanel readings={sensorReadings} />
-
-          <LocalizationPanel
+          </Fold>
+          <Fold title="Compare the three planners">
+            <PlannerComparisonPanel scenario={displayedScenario} />
+          </Fold>
+          <Fold title="Every number from this run" onToggle={setShowNumbers}>
+            <SensorPanel readings={sensorReadings} />
+            <LocalizationPanel
             sample={currentLocalizationSample}
             metrics={localizationMetrics}
           />
-
-          <TelemetryExportPanel
+          </Fold>
+          <Fold title="Export this run">
+            <TelemetryExportPanel
             scenario={{ ...displayedScenario, start: visiblePath[0] ?? displayedScenario.start }}
             algorithm={sim.plannedAlgorithm ?? selectedPlanner}
             metrics={metrics}
@@ -334,11 +322,16 @@ function App() {
             visited={visibleVisited}
             localizationSamples={localizationSamples.slice(0, localizationStep + 1)}
           />
-
-          <PlannerComparisonPanel scenario={displayedScenario} />
+          </Fold>
         </div>
 
-        <MobileActionBar {...actionProps} />
+        <footer className="foot">
+          <a href="https://kushrishi.github.io/frameparity/">Compare old and new camera code</a>
+          {" · "}
+          <a href="https://github.com/Kushrishi/frameparity">Code</a>
+        </footer>
+
+        <RunButtons {...runProps} className="mobile-action-bar" />
       </main>
     </>
   );

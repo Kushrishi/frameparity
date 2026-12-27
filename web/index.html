@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faster code. Same picture? | FrameParity</title>
+<meta name="description" content="Run old and new camera image code on the same frame, in your browser, and see whether a single number changed.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://kushrishi.github.io/frameparity/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faster code. Same picture?">
+<meta property="og:description" content="Run old and new camera image code on the same frame, in your browser, and see whether a single number changed.">
+<meta property="og:url" content="https://kushrishi.github.io/frameparity/">
+<meta property="og:image" content="https://kushrishi.com/projects/frameparity/opengraph-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// The route planner used to live here; keep its shared links working.
+if (/^#(.*&)?(scenario|planner|grid)=/.test(location.hash)) location.replace("planner/" + location.hash);
+</script>
+<link rel="preload" href="fonts/interdisplay-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="top"><a href="https://kushrishi.com/"><b>Kush Rishi</b></a><a href="https://kushrishi.com/projects/frameparity">FrameParity</a></div>
+<main>
+<h1>Faster code. Same&nbsp;picture?</h1>
+<p class="lede">Code shrinks and crops each camera frame before an image model sees it. Compare two versions, number by number.</p>
+
+<form id="form">
+<fieldset class="frames">
+<legend>Pick a frame</legend>
+<label class="frame"><input type="radio" name="frame" value="day" checked><img src="frames/day.webp" width="1164" height="660" alt="A road by day, seen through a windscreen"><span>Day</span></label>
+<label class="frame"><input type="radio" name="frame" value="night"><img src="frames/night.webp" width="1164" height="660" alt="A motorway at night in the rain, seen through a windscreen"><span>Night</span></label>
+<label class="frame own"><input type="radio" name="frame" value="own"><span class="pick" id="own-preview" aria-hidden="true">+</span><span id="own-name">Your own</span></label>
+</fieldset>
+<input id="file" type="file" accept="image/*" aria-label="Choose your own picture" hidden>
+
+<fieldset class="versions">
+<legend>Compare the old code with</legend>
+<label><input type="radio" name="version" value="1" checked><span><b>The new code</b>Skips pixels that get cropped away</span></label>
+<label><input type="radio" name="version" value="2"><span><b>A shortcut</b>Skips the smoothing too</span></label>
+</fieldset>
+
+<div class="go"><button id="run" type="submit">Run both</button><p id="status" class="note" role="status"></p></div>
+</form>
+
+<section id="result" aria-labelledby="verdict" hidden>
+<h2 id="verdict" tabindex="-1"></h2>
+<p id="reason" class="lede"></p>
+<div class="pictures">
+<figure><canvas id="old" width="224" height="224" role="img" aria-label="Picture prepared by the old code"></canvas><figcaption>Old code</figcaption></figure>
+<figure><canvas id="new" width="224" height="224" role="img"></canvas><figcaption id="new-name"></figcaption></figure>
+<figure><canvas id="diff" width="224" height="224" role="img"></canvas><figcaption id="diff-name"></figcaption></figure>
+</div>
+<div class="tile">
+<h3 id="speed"></h3>
+<div class="bar"><span>Old code</span><i id="old-bar"></i><em id="old-time"></em></div>
+<div class="bar"><span id="new-label"></span><i id="new-bar"></i><em id="new-time"></em></div>
+<p class="note">Time per picture in this browser, just now. It will vary from run to run.</p>
+</div>
+<div class="go"><button id="other" type="button" class="secondary"></button></div>
+</section>
+
+<section class="folds" aria-label="More about this page">
+<details><summary>What runs here</summary><p>The replay tool’s own C++ code, built for the browser. The old version is the file as it was before the speed work, and the new version is the one the tool uses now. Tests check that the browser build gives the same bytes as the desktop build.</p></details>
+<details><summary>What the shortcut does</summary><p>It was written for this page and is not part of FrameParity. Shrinking a picture properly averages all the pixels that land on each new one. The shortcut blends only four of them, so thin lines and distant objects come out differently.</p></details>
+<details><summary>How it is timed</summary><p>The two versions take turns for 15 rounds, with the order swapped each round. Each round repeats a version until the browser’s clock can measure it, and the page shows the middle result. Only this step is timed, not opening the picture.</p></details>
+<details><summary>What this does not show</summary><p>No model runs here, so this page compares the pictures a model would be given, not its answers. These times belong to your browser. The <a href="https://kushrishi.com/projects/frameparity">published times</a> come from the desktop tool on a fixed recording, so the two should not be compared.</p></details>
+</section>
+
+<footer>
+<p>Your own picture stays in this browser.</p>
+<p>Also here: a <a href="https://kushrishi.github.io/frameparity/planner/">route planner</a>, a separate teaching demo.</p>
+<p>Road frames: <a href="https://github.com/commaai/comma2k19">comma2k19</a>, comma.ai, MIT License. <a href="https://github.com/Kushrishi/frameparity">Code</a>, MIT License.</p>
+</footer>
+</main>
+<noscript><p class="lede">This page needs JavaScript to run the code.</p></noscript>
+</body>
+</html>

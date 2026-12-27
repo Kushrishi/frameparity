@@ -16,6 +16,10 @@ A C++ and Python replay tool that runs one camera recording through two versions
 
 ## Try it
 
+### In your browser
+
+[Compare the old and new code](https://kushrishi.github.io/frameparity/) on a road frame or your own picture. The page runs this tool's C++ code, shows whether any number changed and how long each version took, and includes a faster shortcut that does change the picture. Its times are your browser's own, not the results below ([how it works](web/README.md)).
+
 ### Native replay tool, from source
 
 Needs a C++17 compiler, CMake 3.25 or newer, Python 3 and libpng headers. The last command builds the tool, runs the tests and checks the [worked example](native/WORKED_EXAMPLE.md):
@@ -74,7 +78,7 @@ Recordings can come from KITTI or from an [MCAP log](native/MCAP_IMPORT.md) (ROS
 
 The repository also holds a browser route planner. It is a separate demo, not part of the result above.
 
-Open the [route planner demo](https://kushrishi.github.io/frameparity/), or run it locally with Node.js:
+Open the [route planner demo](https://kushrishi.github.io/frameparity/planner/), or run it locally with Node.js:
 
 ```bash
 npm ci
@@ -82,16 +86,15 @@ npm test
 npm run dev
 ```
 
-Then open `http://localhost:5173/frameparity/`. Edit the grid and watch BFS, A* and Dijkstra replan; compare a Kalman filter with a range-based estimator; export telemetry as JSON or CSV for [analysis in Python](analysis/README.md).
-
-![Route planner after a run in which an obstacle appeared on the route and the robot replanned around it](docs/assets/simulator-cockpit.png)
+Then open `http://localhost:5173/frameparity/planner/`. Edit the grid and watch BFS, A* and Dijkstra replan; compare a Kalman filter with a range-based estimator; export telemetry as JSON or CSV for [analysis in Python](analysis/README.md).
 
 ## Repository layout
 
 | Folder | Contents |
 | --- | --- |
-| `src/` | Browser route planner (TypeScript, React, Vite) |
-| `tests/browser/` | Browser end-to-end tests |
+| `web/` | Browser comparison page and the compiled preparation code |
+| `planner/`, `src/` | Browser route planner (TypeScript, React, Vite) |
+| `tests/` | Browser end-to-end tests and the check on the compiled code |
 | `analysis/` | Python telemetry analysis and a numerical audit |
 | `native/` | Replay tool: C++ in `src/` and `include/`, Python in `tools/`, tests in `tests/`, guides as `.md` |
 | `native/records/` | Dated validation and release-readiness records |
