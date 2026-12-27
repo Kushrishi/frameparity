@@ -9,7 +9,7 @@ test("has no WCAG 2.1 A/AA violations before and after a run", async ({ page }) 
   expect(results.violations).toEqual([]);
 
   for (const summary of await page.locator("summary").all()) await summary.click();
-  await page.getByRole("button", { name: "Plan Path", exact: true }).click();
+  await page.getByRole("button", { name: "Plan path", exact: true }).click();
   results = await new AxeBuilder({ page }).withTags(tags).analyze();
   expect(results.violations).toEqual([]);
 });
@@ -26,7 +26,7 @@ test("says it is a separate demo and links to the comparison", async ({ page }) 
 test("old route planner links forward from the front page", async ({ page }) => {
   await page.goto("./#scenario=Maze+Navigation+Demo&planner=A*");
   await expect(page).toHaveURL(/\/frameparity\/planner\/#scenario=Maze/);
-  await expect(page.getByRole("heading", { name: "Maze Navigation Demo" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Maze", exact: true })).toBeVisible();
 });
 
 test("the grid changes only while the editor is open", async ({ page }) => {
@@ -47,7 +47,7 @@ test("does not overflow horizontally and keeps Run reachable", async ({ page }) 
     inner: window.innerWidth,
   }));
   expect(widths.scroll).toBeLessThanOrEqual(widths.inner);
-  await expect(page.getByRole("button", { name: "Run Simulation", exact: true })).toBeInViewport();
+  await expect(page.getByRole("button", { name: "Run", exact: true })).toBeInViewport();
   // Cells are only tap targets in the editor, where they get full size.
   await page.getByText("Draw your own map", { exact: true }).click();
   const cell = await page.locator(".grid-cell").first().boundingBox();
@@ -64,7 +64,7 @@ test("import errors are shown inline and name the bad field", async ({ page }) =
   await page.getByText("Draw your own map", { exact: true }).click();
   const [chooser] = await Promise.all([
     page.waitForEvent("filechooser"),
-    page.getByRole("button", { name: "Import Scenario" }).click(),
+    page.getByRole("button", { name: "Import scenario" }).click(),
   ]);
   await chooser.setFiles({
     name: "bad.json",
@@ -95,7 +95,7 @@ test("pause, step and replay a run", async ({ page }) => {
 
   const status = page.getByRole("status");
   const step = page.locator(".telemetry-pill").filter({ hasText: "Step" }).locator("strong");
-  await page.getByRole("button", { name: "Run Simulation", exact: true }).click();
+  await page.getByRole("button", { name: "Run", exact: true }).click();
   await page.clock.runFor(800);
   await page.getByRole("button", { name: "Pause" }).click();
   await expect(status).toHaveText(/paused/);

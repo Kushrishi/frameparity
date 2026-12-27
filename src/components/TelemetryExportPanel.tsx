@@ -42,7 +42,7 @@ export default function TelemetryExportPanel({
 
   return (
     <section className="panel">
-      <h2>Telemetry Export</h2>
+      <h2>Telemetry export</h2>
 
       <div className="export-buttons">
         <button

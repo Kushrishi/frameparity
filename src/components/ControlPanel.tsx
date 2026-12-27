@@ -1,3 +1,4 @@
+import { shownName } from "../simulation/scenarios";
 import type { PlannerName, Scenario } from "../simulation/types";
 
 type ControlPanelProps = {
@@ -38,7 +39,7 @@ export default function ControlPanel({
       >
         {scenarios.map((scenario) => (
           <option key={scenario.name} value={scenario.name}>
-            {scenario.name}
+            {shownName(scenario)}
           </option>
         ))}
       </select>
@@ -61,7 +62,7 @@ export default function ControlPanel({
 
       <div className="control-actions">
         <button type="button" className="secondary-button" disabled={isAnimating} onClick={onPlanPath}>
-          Plan Path
+          Plan path
         </button>
         <button
           type="button"
@@ -69,7 +70,7 @@ export default function ControlPanel({
           disabled={isAnimating}
           onClick={onVisualizeSearch}
         >
-          Visualize Search
+          Show the search
         </button>
       </div>
 

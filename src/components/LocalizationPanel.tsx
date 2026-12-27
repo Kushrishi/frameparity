@@ -46,7 +46,7 @@ export default function LocalizationPanel({
 
   return (
     <section className="panel">
-      <h2>GNSS-Inspired Localization</h2>
+      <h2>GNSS-inspired localization</h2>
 
       {sample ? null : (
         <p className="empty-hint">

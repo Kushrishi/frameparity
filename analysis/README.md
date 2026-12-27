@@ -21,7 +21,7 @@ pip install -r analysis/requirements.txt
 ## Recommended Workflow
 
 1. Run the simulator.
-2. Click **Run Simulation**.
+2. Click **Run**.
 3. Export telemetry using **Export CSV** and/or **Export JSON**.
 4. Move the exported files into:
 

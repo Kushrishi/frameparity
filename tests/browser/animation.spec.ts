@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-for (const action of ["Visualize Search", "Run Simulation"]) {
+for (const action of ["Show the search", "Run"]) {
   test(`Reset stops ${action} and allows a fresh run`, async ({ page }) => {
     const time = new Date("2026-12-03T12:00:00Z");
     await page.clock.install({ time });
@@ -10,12 +10,12 @@ for (const action of ["Visualize Search", "Run Simulation"]) {
     const status = page.locator(".telemetry-pill").filter({ hasText: "Status" }).locator("strong");
     const reset = page.getByRole("button", { name: "Reset", exact: true });
     const run = page.getByRole("button", { name: action, exact: true });
-    if (action === "Visualize Search") await page.getByText("Change the map or planner").click();
+    if (action === "Show the search") await page.getByText("Change the map or planner").click();
     await run.click();
     await page.clock.runFor(400);
-    await expect(status).toHaveText(action === "Visualize Search" ? "searching" : "running");
+    await expect(status).toHaveText(action === "Show the search" ? "searching" : "running");
     await expect(reset).toBeEnabled();
-    if (action === "Visualize Search") {
+    if (action === "Show the search") {
       expect(await page.locator(".grid-cell.visited").count()).toBeGreaterThan(0);
     } else {
       await expect(page.locator(".grid-cell.robot")).not.toHaveClass(/\bstart\b/);
@@ -32,7 +32,7 @@ for (const action of ["Visualize Search", "Run Simulation"]) {
 
     await run.click();
     await page.clock.runFor(400);
-    await expect(status).toHaveText(action === "Visualize Search" ? "searching" : "running");
+    await expect(status).toHaveText(action === "Show the search" ? "searching" : "running");
     await reset.click();
     await page.clock.runFor(1000);
     await expect(status).toHaveText("idle");

@@ -16,7 +16,7 @@ export default function RunButtons({ className, isAnimating, onAnimate, onReset 
         disabled={isAnimating}
         onClick={onAnimate}
       >
-        Run Simulation
+        Run
       </button>
       <button type="button" className="ghost-button action-reset" onClick={onReset}>
         Reset

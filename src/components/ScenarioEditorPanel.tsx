@@ -39,7 +39,7 @@ export default function ScenarioEditorPanel({
 
   return (
     <section className="panel" aria-labelledby="editor-heading">
-      <h2 id="editor-heading">Scenario Editor</h2>
+      <h2 id="editor-heading">Scenario editor</h2>
       <p className="panel-description">
         Pick a tool, then click a grid cell or use the grid&apos;s keyboard controls.
       </p>
@@ -66,7 +66,7 @@ export default function ScenarioEditorPanel({
           disabled={isAnimating}
           onClick={onExport}
         >
-          Export Scenario
+          Export scenario
         </button>
 
         <button
@@ -76,7 +76,7 @@ export default function ScenarioEditorPanel({
           aria-describedby={importError ? errorId : undefined}
           onClick={() => fileInputRef.current?.click()}
         >
-          Import Scenario
+          Import scenario
         </button>
 
         <input

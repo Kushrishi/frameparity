@@ -17,7 +17,7 @@ import { getRangeSensorReadings } from "./sensors/rangeSensor";
 import { applyEditorTool } from "./simulation/scenarioEdit";
 import { decodeHash, encodeHash, type HashState } from "./simulation/scenarioHash";
 import { validateImportedScenario } from "./simulation/scenarioImport";
-import { defaultScenario, scenarios } from "./simulation/scenarios";
+import { defaultScenario, scenarios, shownName } from "./simulation/scenarios";
 import type { EditorTool, PlannerName, Position, Scenario } from "./simulation/types";
 
 function readInitialHash(): HashState {
@@ -218,7 +218,7 @@ function App() {
         <RunButtons {...runProps} className="main-run" />
 
         <section className="simulator-card" aria-labelledby="scenario-heading">
-          <h2 id="scenario-heading">{selectedScenario.name}</h2>
+          <h2 id="scenario-heading">{shownName(selectedScenario)}</h2>
           <SimulatorGrid
               scenario={displayedScenario}
               robotPosition={robotPosition}
@@ -270,7 +270,7 @@ function App() {
               onVisualizeSearch={sim.visualizeSearch}
             />
             <section className="panel" aria-labelledby="dynamic-heading">
-              <h2 id="dynamic-heading">Dynamic Obstacles</h2>
+              <h2 id="dynamic-heading">New obstacle on the way</h2>
               <p className="panel-description">
                 Insert an obstacle on the route while the robot moves, then replan
                 from the robot&apos;s current position.
@@ -283,7 +283,7 @@ function App() {
                 disabled={isAnimating}
                 onClick={handleDynamicObstacleModeToggle}
               >
-                {dynamicObstacleMode ? "Dynamic Mode On" : "Dynamic Mode Off"}
+                {dynamicObstacleMode ? "New obstacle: on" : "New obstacle: off"}
               </button>
 
               <p className="control-note">

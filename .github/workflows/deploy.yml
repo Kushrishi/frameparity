@@ -48,7 +48,7 @@ jobs:
         run: npm run build
 
       - name: Install browser test runtime
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit firefox
 
       - name: Browser and accessibility tests (desktop and iPhone 13)
         run: npm run test:browser
