@@ -35,3 +35,6 @@ analysis/output/*.png
 
 !analysis/data/.gitkeep
 !analysis/output/.gitkeep
+
+# Python caches
+__pycache__/
