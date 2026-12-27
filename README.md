@@ -10,9 +10,9 @@ A C++ and Python replay tool that runs one camera recording through two versions
 
 [How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/projects/frameparity) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
 
-![A dashcam frame with the square prepared for an image model, and time per frame by step: preparing fell from 8.2 to 1.6 ms, with the same model output on the timed runs.](docs/assets/overview.png)
+![A drawing of a camera lens with an orange ring.](docs/assets/overview.png)
 
-*Example road frame (comma2k19, MIT). Teal square: the area the new code prepares, identical to the old code's. Times: 108 KITTI frames, an image classifier.*
+*A drawing, not a specific camera.*
 
 ## Try it
 
