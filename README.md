@@ -96,7 +96,7 @@ Then open `http://localhost:5173/frameparity/planner/`. Edit the grid and watch 
 | `planner/`, `src/` | Browser route planner (TypeScript, React, Vite) |
 | `tests/` | Browser end-to-end tests and the check on the compiled code |
 | `analysis/` | Python telemetry analysis and a numerical audit |
-| `native/` | Replay tool: C++ in `src/` and `include/`, Python in `tools/`, tests in `tests/`, guides as `.md` |
+| `native/` | Replay tool: C++ in `src/` and `include/`, Python in `tools/`, tests in `tests/`, guides and studies as `.md` ([list](native/README.md#pages-in-this-folder)) |
 | `native/records/` | Dated validation and release-readiness records |
 | `docs/` | Results, architecture, status, figures and benchmark data |
 

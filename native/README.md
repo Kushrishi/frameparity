@@ -4,6 +4,27 @@ The C++ runner verifies a recording’s manifest, frame timestamps and file hash
 
 The [worked example](WORKED_EXAMPLE.md) shows every command and its output on the bundled recording, starting with one command from this folder: `cmake --workflow --preset first-run`. The [quickstart](USABILITY.md) walks through installation, replaying the synthetic example twice and checking the differences. See the [data guide](ACQUISITION.md) for third-party access requirements.
 
+## Pages in this folder
+
+| To do this | Open |
+| --- | --- |
+| Try it on the bundled recording | [Worked example](WORKED_EXAMPLE.md) |
+| Build, install and fix problems | [Quickstart](USABILITY.md), [prebuilt package](BINARY_PACKAGE.md) |
+| Bring your own recording | [KITTI](ACQUISITION.md), [MCAP](MCAP_IMPORT.md), [other sequences and Rerun](SPATIAL_ADAPTERS.md) |
+| Compare two versions on it | [Compare a recording](INSTALLED_RECORDING_WORKFLOW.md), [paired benchmark](PAIRED_BENCHMARK.md) |
+| Look up the exact rules | [Image preparation](PREPROCESSING.md), [inference](INFERENCE.md) |
+
+| Study | Result | Plan |
+| --- | --- | --- |
+| Against OpenCV and torchvision | [Result](PREP_HEAD_TO_HEAD.md) | [Plan](PREP_HEAD_TO_HEAD_PROTOCOL.md) |
+| Skin-lesion classifier | [Result](DERMOSCOPY_REPLAY.md) | [Plan](DERMOSCOPY_REPLAY_PROTOCOL.md) |
+| Speed claims against hyperfine and pyperf | [Result](SPEED_CLAIM_COMPARISON.md) | [Plan](SPEED_CLAIM_COMPARISON_PROTOCOL.md) |
+| Speed claims, retest | [Result](SPEED_CLAIM_RETEST.md) | [Plan](SPEED_CLAIM_RETEST_PROTOCOL.md) |
+| 8-bit model | [Result](INT8_FIDELITY.md) | |
+| First case study | [Result](CONTROLLED_REPLAY_CASE_STUDY.md) | |
+
+Plans and [`records/`](records/) are dated and stay as written. Commands and settings keep the prefix `asl`, from a former project name, because the saved records depend on it.
+
 ## Manifest contract
 
 Tab-separated UTF-8 with the exact header:
