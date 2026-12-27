@@ -41,7 +41,7 @@ jobs:
         run: npm run build
 
       - name: Install browser test runtime
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit firefox
 
       - name: Test animation controls in the browser
         run: npm run test:browser

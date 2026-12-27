@@ -7,7 +7,7 @@ type SensorPanelProps = {
 export default function SensorPanel({ readings }: SensorPanelProps) {
   return (
     <section className="panel">
-      <h2>Range Sensors</h2>
+      <h2>Range sensors</h2>
 
       <div className="sensor-grid">
         {readings.map((reading) => (

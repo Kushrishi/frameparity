@@ -157,3 +157,15 @@ export const scenarios: Scenario[] = [
 ];
 
 export const defaultScenario = scenarios[0];
+// Scenario names are part of shared links and saved files, so they stay as they
+// are; these are the names shown on the page.
+const shownNames: Record<string, string> = {
+  "Warehouse Navigation Demo": "Warehouse",
+  "Maze Navigation Demo": "Maze",
+  "Obstacle Course Demo": "Obstacle course",
+  "Weighted Terrain Demo": "Weighted terrain",
+};
+
+export function shownName(scenario: Scenario): string {
+  return shownNames[scenario.name] ?? scenario.name;
+}

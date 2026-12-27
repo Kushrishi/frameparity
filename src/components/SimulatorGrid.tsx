@@ -16,6 +16,7 @@ type SimulatorGridProps = {
   sensorReadings: SensorReading[];
   localizationSample?: LocalizationSample;
   onCellClick?: (position: Position) => void;
+  showInstructions?: boolean;
   editingDisabled?: boolean;
   dynamicObstaclePosition?: Position | null;
 };
@@ -84,6 +85,7 @@ export default function SimulatorGrid({
   sensorReadings,
   localizationSample,
   onCellClick,
+  showInstructions = true,
   editingDisabled = false,
   dynamicObstaclePosition = null,
 }: SimulatorGridProps) {
@@ -201,14 +203,14 @@ export default function SimulatorGrid({
 
   return (
     <>
-      <p className="panel-note" id={instructionsId}>
-        Use arrow keys to move between cells and Enter or Space to apply the
+      <p className={showInstructions ? "panel-note" : "visually-hidden"} id={instructionsId}>
+        {onCellClick ? "" : "Open Draw your own map to edit. "}Use arrow keys to move between cells and Enter or Space to apply the
         selected editor tool. Editing pauses while the simulation runs.
         <span className="scroll-hint"> On a phone, swipe the grid sideways to see all of it.</span>
       </p>
       <div className="grid-scroll">
         <div
-          className="simulator-grid"
+          className={onCellClick ? "simulator-grid editing" : "simulator-grid"}
           role="group"
           aria-label="Scenario editor"
           aria-describedby={instructionsId}

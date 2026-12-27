@@ -13,7 +13,7 @@ export default function PlannerComparisonPanel({
 
   return (
     <section className="panel">
-      <h2>Planner Comparison</h2>
+      <h2>Planner comparison</h2>
 
       <div className="comparison-scroll" tabIndex={0} role="region" aria-label="Planner comparison table">
         <table className="comparison-table" aria-label="Planner comparison">
