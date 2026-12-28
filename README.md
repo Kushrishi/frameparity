@@ -4,9 +4,9 @@
 [![Native CI](https://github.com/Kushrishi/frameparity/actions/workflows/native-ci.yml/badge.svg)](https://github.com/Kushrishi/frameparity/actions/workflows/native-ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Can camera code run faster without changing the answer?**
+**Can image preprocessing run faster without changing an AI model’s answers?**
 
-Speeding up camera code can quietly change what an AI model sees. FrameParity checks that it hasn’t. It runs one camera recording through two versions of image preparation and reports any change in outputs or speed.
+Software resizes and crops each picture before an AI model sees it. FrameParity checks whether making this step faster changes the model’s answers. It runs one camera recording through two versions of this step and reports any change in outputs or speed.
 
 [How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/projects/frameparity) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
 
