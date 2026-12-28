@@ -17,7 +17,7 @@ test("has no WCAG 2.1 A/AA violations before and after a run", async ({ page }) 
 test("says it is a separate demo and links to the comparison", async ({ page }) => {
   await page.goto("./planner/");
   await expect(page.getByText("A teaching demo, separate from FrameParity's results.")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Compare old and new camera code" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Compare old and new image code" })).toHaveAttribute(
     "href",
     "https://kushrishi.github.io/frameparity/"
   );
