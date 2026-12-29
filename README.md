@@ -3,6 +3,7 @@
 [![CI](https://github.com/Kushrishi/frameparity/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/frameparity/actions/workflows/ci.yml)
 [![Native CI](https://github.com/Kushrishi/frameparity/actions/workflows/native-ci.yml/badge.svg)](https://github.com/Kushrishi/frameparity/actions/workflows/native-ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25742065.svg)](https://doi.org/10.5281/zenodo.25742065)
 
 **Can image preprocessing run faster without changing an AI model’s answers?**
 
@@ -113,6 +114,6 @@ I set the question for each project, for most results fix the test plan and the 
 
 ## Cite and license
 
-Cite with [CITATION.cff](CITATION.cff). Source code is under the [MIT License](LICENSE). ONNX Runtime, MobileNetV2, KITTI, libpng and Rerun are third-party components with their own terms; private recordings are not distributed here.
+Cite the archived release, DOI [10.5281/zenodo.25742065](https://doi.org/10.5281/zenodo.25742065) (all versions; the page lists the DOI of each), or use [CITATION.cff](CITATION.cff). Source code is under the [MIT License](LICENSE). ONNX Runtime, MobileNetV2, KITTI, libpng and Rerun are third-party components with their own terms; private recordings are not distributed here.
 
 Questions, a bug, or used it in your own work? [Open an issue](https://github.com/Kushrishi/frameparity/issues/new/choose).
