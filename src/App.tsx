@@ -209,7 +209,7 @@ function App() {
     <>
       <div className="top">
         <a href="https://kushrishi.com/"><b>Kush Rishi</b></a>
-        <a href="https://kushrishi.com/projects/frameparity">FrameParity</a>
+        <a href="https://kushrishi.com/research/frameparity">FrameParity</a>
       </div>
       <main className="app-shell">
         <h1>Route planner</h1>
