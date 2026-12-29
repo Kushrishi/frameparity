@@ -78,7 +78,7 @@ Recordings can come from KITTI or from an [MCAP log](native/MCAP_IMPORT.md) (ROS
 
 The repository also holds a browser route planner. It is a separate demo, not part of the result above.
 
-Open the [route planner demo](https://kushrishi.github.io/frameparity/planner/), or run it locally with Node.js:
+Open the [route planner demo](https://kushrishi.com/examples/route-planner), or run it locally with Node.js:
 
 ```bash
 npm ci

@@ -326,7 +326,7 @@ function App() {
         </div>
 
         <footer className="foot">
-          <a href="https://kushrishi.github.io/frameparity/">Compare old and new image code</a>
+          <a href="https://kushrishi.com/examples/frameparity">Compare old and new image code</a>
           {" · "}
           <a href="https://github.com/Kushrishi/frameparity">Code</a>
         </footer>

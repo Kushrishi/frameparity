@@ -19,7 +19,7 @@ test("says it is a separate demo and links to the comparison", async ({ page }) 
   await expect(page.getByText("A teaching demo, separate from FrameParity's results.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Compare old and new image code" })).toHaveAttribute(
     "href",
-    "https://kushrishi.github.io/frameparity/"
+    "https://kushrishi.com/examples/frameparity"
   );
 });
 
