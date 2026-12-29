@@ -8,7 +8,7 @@
 
 Software resizes and crops each picture before an AI model sees it. FrameParity checks whether making this step faster changes the model’s answers. It runs one camera recording through two versions of this step and reports any change in outputs or speed.
 
-[How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/research/frameparity) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
+[Try it](https://kushrishi.com/examples/frameparity/) · [Write-up](https://kushrishi.com/research/frameparity) · [How far to trust this](trust/README.md) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
 
 ![A drawing of a camera lens with an orange ring.](docs/assets/overview.png)
 
@@ -18,7 +18,7 @@ Software resizes and crops each picture before an AI model sees it. FrameParity 
 
 ### In your browser
 
-[Compare the old and new code](https://kushrishi.github.io/frameparity/) on a road frame or your own picture. The page runs this tool's C++ code, shows whether any number changed and how long each version took, and includes a faster shortcut that does change the picture. Its times are your browser's own, not the results below ([how it works](web/README.md)).
+[Compare the old and new code](https://kushrishi.com/examples/frameparity/) on a road frame or your own picture. The page runs this tool's C++ code, shows whether any number changed and how long each version took, and includes a faster shortcut that does change the picture. Its times are your browser's own, not the results below ([how it works](web/README.md)).
 
 ### Native replay tool, from source
 
