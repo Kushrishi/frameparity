@@ -35,7 +35,7 @@ endif()
 add_executable(asl-replay src/main.cpp)
 target_link_libraries(asl-replay PRIVATE asl_replay_core)
 # Version shown by `asl-replay --version`; keep in step with CITATION.cff.
-set(ASL_VERSION "1.0.2")
+set(ASL_VERSION "1.1.0")
 set(ASL_COMMIT "unknown")
 find_package(Git QUIET)
 if(GIT_FOUND)
