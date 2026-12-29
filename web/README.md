@@ -1,9 +1,10 @@
 # Comparison page
 
 Runs the replay tool's original and current image preparation on one picture, in
-the browser, and compares every output number. Served at
-<https://kushrishi.github.io/frameparity/>; plain files, no build step. The folder
-can be copied to another site as it is (then change the canonical link).
+the browser, and compares every output number. Plain files, no build step. Edit it
+here: <https://kushrishi.com/examples/frameparity/> serves an unchanged copy of this
+folder and is the address for search engines, and
+<https://kushrishi.github.io/frameparity/> serves the same page.
 
 | File | What it is |
 | --- | --- |
