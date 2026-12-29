@@ -8,7 +8,7 @@
 
 Software resizes and crops each picture before an AI model sees it. FrameParity checks whether making this step faster changes the model’s answers. It runs one camera recording through two versions of this step and reports any change in outputs or speed.
 
-[How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/projects/frameparity) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
+[How far to trust this](trust/README.md) · [Write-up](https://kushrishi.com/research/frameparity) · [Benchmark method](native/PAIRED_BENCHMARK.md) · [Status](docs/status.md)
 
 ![A drawing of a camera lens with an orange ring.](docs/assets/overview.png)
 

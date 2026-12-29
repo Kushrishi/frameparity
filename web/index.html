@@ -11,7 +11,7 @@
 <meta property="og:title" content="Faster code. Same picture?">
 <meta property="og:description" content="Run old and new camera image code on the same frame, in your browser, and see whether a single number changed.">
 <meta property="og:url" content="https://kushrishi.com/examples/frameparity/">
-<meta property="og:image" content="https://kushrishi.com/projects/frameparity/opengraph-image.png">
+<meta property="og:image" content="https://kushrishi.com/research/frameparity/opengraph-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>
 // The route planner used to live here; keep its shared links working.
@@ -22,7 +22,7 @@ if (/^#(.*&)?(scenario|planner|grid)=/.test(location.hash)) location.replace("pl
 <script src="app.js" defer></script>
 </head>
 <body>
-<div class="top"><a href="https://kushrishi.com/"><b>Kush Rishi</b></a><a href="https://kushrishi.com/projects/frameparity">FrameParity</a></div>
+<div class="top"><a href="https://kushrishi.com/"><b>Kush Rishi</b></a><a href="https://kushrishi.com/research/frameparity">FrameParity</a></div>
 <main>
 <h1>Faster code. Same&nbsp;picture?</h1>
 <p class="lede">Code shrinks and crops each camera frame before an image model sees it. Compare two versions, number by number.</p>
@@ -66,7 +66,7 @@ if (/^#(.*&)?(scenario|planner|grid)=/.test(location.hash)) location.replace("pl
 <details><summary>What runs here</summary><p>The replay tool’s own C++ code, built for the browser. The old version is the file as it was before the speed work, and the new version is the one the tool uses now. Tests check that the browser build gives the same bytes as the desktop build.</p></details>
 <details><summary>What the shortcut does</summary><p>It was written for this page and is not part of FrameParity. Shrinking a picture properly averages all the pixels that land on each new one. The shortcut blends only four of them, so thin lines and distant objects come out differently.</p></details>
 <details><summary>How it is timed</summary><p>The two versions take turns for 15 rounds, with the order swapped each round. Each round repeats a version until the browser’s clock can measure it, and the page shows the middle result. Only this step is timed, not opening the picture.</p></details>
-<details><summary>What this does not show</summary><p>No model runs here, so this page compares the pictures a model would be given, not its answers. These times belong to your browser. The <a href="https://kushrishi.com/projects/frameparity">published times</a> come from the desktop tool on a fixed recording, so the two should not be compared.</p></details>
+<details><summary>What this does not show</summary><p>No model runs here, so this page compares the pictures a model would be given, not its answers. These times belong to your browser. The <a href="https://kushrishi.com/research/frameparity">published times</a> come from the desktop tool on a fixed recording, so the two should not be compared.</p></details>
 </section>
 
 <footer>
