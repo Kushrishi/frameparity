@@ -1,6 +1,6 @@
 # Project status
 
-Both tools are in maintenance. The browser route planner is complete at v1.0.2. The native replay tool works from source and has a measured, reproducible result, but no packaged release.
+Both tools are in maintenance. Release 1.1.0 (29 December 2026, DOI [10.5281/zenodo.25742066](https://doi.org/10.5281/zenodo.25742066)) is the first to include the native replay tool, built from source, with its measured, reproducible result. It has no prebuilt package yet. The browser route planner is unchanged since v1.0.2.
 
 ## Completed
 
@@ -14,7 +14,7 @@ Both tools are in maintenance. The browser route planner is complete at v1.0.2. 
 
 ## Open
 
-The [release checklist](../native/records/RELEASE_READINESS_2026_10.md) lists what a native release still needs:
+The [release checklist](../native/records/RELEASE_READINESS_2026_10.md) lists what a prebuilt native package still needs:
 
 - a fresh-machine install by a new user and a supported dependency matrix;
 - a test of reopening saved Rerun sessions;
